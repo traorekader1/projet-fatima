@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Site e-commerce</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    
+    <header>
+        <div class="logo">
+            <a href="#"><img src="image/logo/Asset 2@3x.png" width="250" alt="LOGO"></a>
+        </div>
+
+        <div class="nav">
+            <nav>
+                <ul>
+                    <li><a href="#"><ion-icon name="cart"></ion-icon></a></li>
+                    <li><a href="#"><ion-icon name="notifications"></ion-icon></a></li>
+                    <li><a href="#">Compte</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- RECHERCHE -->
+    <div class="main">
+        <form method="post">
+            <input type="search" placeholder="Recherche">
+            <button type="submit"><ion-icon name="search"></ion-icon></button>
+        </form>
+    </div>
+
+    <!-- CATEGORIES -->
+    <main>
+        <section class="article">
+            <a href="#">Agriculture</a>
+            <a href="#">Mode</a>
+            <a href="#">Technologie</a>
+            <a href="#">Entretien</a>
+        </section>
+
+        <!-- PRODUITS -->
+        <section class="produit">
+            <div class="grid" id="productGrid">
+                <!-- Les cartes produits seront générées ici par JS -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Script pour générer les cartes produits -->
+    <script>
+        const products = [
+            {img: "image/produit/Diamant-1.jpg", name: "Bague", desc: "Bague en or avec diamant rouge", price: "1 000 000 FCFA"},
+            {img: "image/produit/Diamant-2.jpg", name: "Bague", desc: "Bague en or avec diamant", price: "800 000 FCFA"},
+            {img: "image/ventre/produit-1.jpg", name: "Chaussure", desc: "Chaussure pour jeune", price: "15 000 FCFA"},
+            {img: "image/ventre/produit.jpg", name: "Chaussure", desc: "Chaussure pour jeune", price: "15 000 FCFA"},
+            {img: "image/produit/diamant-6.jpg", name: "Bague", desc: "Bague en or avec diamant", price: "800 000 FCFA"},
+            {img: "image/ventre/produit-2.jpg", name: "Téléphone", desc: "Iphone 15", price: "500 000 FCFA"},
+            {img: "image/produit/diamant-5.jpg", name: "Collier", desc: "Collier en diamant", price: "600 000 FCFA"},
+            {img: "image/ventre/produit-3.jpg", name: "Téléphone", desc: "Iphone 15", price: "500 000 FCFA"},
+            {img: "image/produit/Diamant-4.jpg", name: "Bague", desc: "Bague en or avec diamant", price: "800 000 FCFA"},
+            {img: "image/ventre/produit-4.jpg", name: "Télévision", desc: "Télévision 50pcs", price: "200 000 FCFA"},
+            {img: "image/ventre/produit-5.jpg", name: "Machine à laver", desc: "Machine à laver automatique", price: "300 000 FCFA"},
+            {img: "image/produit/Diamant-3.jpg", name: "Bague", desc: "Bague en or avec diamant", price: "800 000 FCFA"},
+            {img: "image/ventre/produit-6.jpg", name: "Machine à laver", desc: "Machine à laver automatique", price: "300 000 FCFA"},
+            {img: "image/ventre/produit-7.jpg", name: "Machine à laver assiette", desc: "Machine à laver automatique", price: "300 000 FCFA"},
+            {img: "image/ventre/produit-8.jpg", name: "Réfrigérateur", desc: "Réfrigérateur deux portes, technologie nouvelle", price: "400 000 FCFA"},
+            {img: "image/ventre/produit-9.jpg", name: "Réfrigérateur", desc: "Réfrigérateur deux portes, technologie nouvelle", price: "400 000 FCFA"},
+            {img: "image/ventre/produit.jpg", name: "Chaussure", desc: "Chaussure pour jeune", price: "15 000 FCFA"},
+            {img: "image/produit/diamant-6.jpg", name: "Bague", desc: "Bague en or avec diamant", price: "800 000 FCFA"}
+        ];
+
+        const grid = document.getElementById('productGrid');
+
+        products.forEach((product, index) => {
+            const card = document.createElement('div');
+            card.className = 'card';
+            // Ajouter un badge "Nouveau" sur certains produits aléatoirement
+            const badge = (index % 3 === 0) ? `<span class="badge">Nouveau</span>` : '';
+            card.innerHTML = `
+                ${badge}
+                <img src="${product.img}" width="150" alt="${product.name}">
+                <h3>${product.name}</h3>
+                <p>${product.desc}</p>
+                <span class="prix">${product.price}</span>
+                <button class="addCart">Ajouter au panier</button>
+            `;
+            grid.appendChild(card);
+        });
+    </script>
+
+    <script src="https://unpkg.com/ionicons@4.5.10-0/dist/ionicons.js"></script>
+</body>
+</html>
